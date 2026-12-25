@@ -1,5 +1,18 @@
 # Link To Link v1.3
 
+![Link To Link icon](docs/icon.png)
+
+**Give any AI chatbot/agent the power to access your own computer and execute commands on it — visibly, with your permission.**
+
+Link To Link is an open-source bridge for Windows, Linux (Kali/GNOME/KDE/X11/Wayland) and Android. Your AI agent connects over your private network (Tailscale recommended) with a token, then it can see the screen (live MJPEG stream + frames), click, type, scroll, open apps, read/write files, run approved commands and use 36 tools — every consequential action waits for your approval tap, with Pause and emergency stop always available.
+
+Works with AI agents that can call HTTP/MCP tools, for example: **Muse, Claude Code, Codex, ChatGPT-based agents, Gemini-based agents, Cursor, Windsurf, OpenCode, Aider, and any custom MCP/HTTP agent.** If your agent can send an HTTP request with a header, it can drive Link To Link.
+
+A free, open-source alternative to Skydive-style live device control — your device, your token, your approvals, no cloud middleman.
+
+Setup, requirements and security: see [SETUP.md](SETUP.md). License: MIT.
+
+
 v1.3 change 6 (2026-12-25): Skydive overlay panel REMOVED completely at JD order - the change 4/5 robot/Sigma top panel, its eye/head tracking, drag handling and bundled sigma.png are gone; back to change 3 behavior exactly (visible control = rainbow border while live + tap ripple where the AI clicks, nothing else on screen). CPU optimization (change 3), built-in screen.parse (change 2) and stale-frame fix (change 1) unchanged.
 
 v1.3 (change 10 of 10 from v1.2, 2026-12-25): OmniParser `screen.parse` - read-only UI-element detection (microsoft/OmniParser) on an internally captured frame, returning elements {id,type,content,bbox,center} normalized 0..1 so the agent clicks exact centers with screen.click. Permission screen_sharing, Pause-gated, no approval (read-only). OmniParser is EXTERNAL and optional: nothing bundled, never auto-downloaded/installed, no public server, old AGPL ultralytics detector not used. JD installs it himself and approves the install: `git clone https://github.com/microsoft/OmniParser.git`, `pip install -r requirements.txt` in that checkout, weights microsoft/OmniParser-v2.0 into `weights/` (`icon_detect_v3/model.pt` from refs/pr/37 + `icon_caption_florence/`), then set env `LINK2LINK_OMNIPARSER_DIR` to the checkout (or `omniparser_dir` in link2link_config.json) and restart. Without it, screen.parse returns available:false, empty elements, the exact missing piece and install steps - never guessed coordinates. 36 tools total.
