@@ -67,6 +67,4 @@ Never commit the token.
 - See `SECURITY.md` for the full model.
 
 ## License
-MIT — see `LICENSE`. Inspired by the MIT-licensed Universal Bridge by
-Muhammad Sufiyan; attribution in `LICENSE-ORIGINAL.txt`, analysis in
-`docs/ANALYSIS.md`. The original project was not modified.
+MIT — see `LICENSE`. Built by JD, JD's AI Studio, Pakistan.

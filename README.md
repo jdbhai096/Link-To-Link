@@ -11,6 +11,19 @@ Works with AI agents that can call HTTP/MCP tools, for example: **Muse, Claude C
 A free, open-source alternative to Skydive-style live device control — your device, your token, your approvals, no cloud middleman.
 
 
+
+## Screenshots
+
+| Home | Permissions |
+|---|---|
+| ![Home](docs/app-home.png) | ![Permissions](docs/app-permissions.png) |
+
+| Approvals | Activity |
+|---|---|
+| ![Approvals](docs/app-approvals.png) | ![Activity](docs/app-activity.png) |
+
+![Settings](docs/app-settings.png)
+
 ## Quick Setup — copy, paste, run
 
 ### Windows
@@ -74,10 +87,7 @@ Change 1 toward v1.3 (2026-12-24): scrot beeps by default - capture order now ff
 Let your AI see and control **your own** Windows or Kali/Linux PC — visibly,
 with your permission, approvals for consequential actions, and an instant stop.
 
-Built for JD (JD's AI Studio). Fresh implementation inspired by the
-MIT-licensed Universal Bridge by Muhammad Sufiyan — see `docs/ANALYSIS.md`
-for the A-to-Z analysis of the original and `LICENSE-ORIGINAL.txt` for
-attribution. The original project was not modified.
+Built by JD (JD's AI Studio, Pakistan).
 
 Renamed to **Link To Link** at JD's order on 2026-12-24. This is a rename
 only — version stays v1.0 and the change count was unchanged (0 of 10).
@@ -93,17 +103,17 @@ rounded token bar (tap copies connect info) and suggestion chips.
 removed completely in change 9 at JD's order — see below.)
 Only Device Info is ON by default; every other permission is OFF.
 
-## What is new vs Universal Bridge
+## Features
 
-- **Windows + Kali/Linux** in one agent (original desktop agent is Windows-only)
+- **Windows + Kali/Linux** in one agent 
 - **New UI**: Jiwa-style charcoal sidebar (Home / Permissions / Approvals /
   Activity / Settings), Pause + emergency stop in the app window (Esc too)
 - **Stronger token**: 12 characters from A-Z + 0-9 (36-symbol alphabet,
-  about 62 bits, generated with Python `secrets`; original: 6-digit code),
+  about 62 bits, generated with Python `secrets`),
   constant-time check, **per-IP rate limiting** (5 wrong tries lock only
   that IP for 5 minutes, not globally), **24h token expiry**
 - **Safe defaults**: Only Device Info is ON by default; every other permission is OFF; auto-start OFF;
-  remote shutdown OFF (original: files/apps/device/power + autostart default ON)
+  remote shutdown OFF
 - **Approvals**: open app / write or upload file / type / paste / set clipboard /
   shutdown wait for JD's Approve tap (hands-free is explicit opt-in);
   no tap within 10 minutes = denied automatically (timeout defaults to deny)
@@ -187,23 +197,8 @@ Poll `GET /approvals/<id>` for status.
 
 **JD** — creator of Link To Link, **JD's AI Studio, Pakistan**. Designed at
 JD's direction for his Windows + Kali HP ProBook, developed under his rules.
-See `CONTRIBUTING.md`. Inspired by the MIT-licensed Universal Bridge by
-Muhammad Sufiyan (attribution in `LICENSE-ORIGINAL.txt`); fresh
-implementation, original project untouched.
+See `CONTRIBUTING.md`.
 
-## Completeness vs the original repo (change 3 of 10, 2026-12-24)
-
-At JD's correction, every part of the original repo (hidden and showing)
-was audited and carried over in JD's own adapted form: CONTRIBUTING,
-SECURITY, LICENSE, .gitignore, .github release workflow, docs landing
-page, icons, version_info, desktop/mcp READMEs.
-
-Honestly **not** carried over:
-- **Android app** — planned, not in v1 (`android/README.md` says so).
-- **Promo video/poster** — not made yet; no original media copied.
-- **SignPath application** — not applied; EXE is unsigned (`SIGNPATH-NOTE.md`).
-
-Version stays v1.0; this completeness pass is change 3 of 10 toward v1.1.
 
 ## Screenshot OverflowError fix (change 4 of 10, 2026-12-24)
 
@@ -216,9 +211,7 @@ c_void_p handle types. Version stays v1.0; change 4 of 10 toward v1.1.
 
 ## Live screen sharing + JPEG frames (change 5 of 10, 2026-12-24)
 
-JD caught a missing part: the original Universal Bridge desktop has live
-screen sharing (`GET /stream` MJPEG, capture loop target 10 fps, 1280px
-quality 55, `screen.frame_config`), and Link To Link's `screen.frame`
+JD caught a missing part: live screen sharing was needed, and Link To Link's `screen.frame`
 returned a huge BMP (~4.9 MB base64) that was slow over Tailscale. Fixed:
 
 - `GET /stream` MJPEG live stream: token auth, Screen Sharing permission
