@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Link To Link
+Comment=Let your AI control this PC with your permission
+Exec=bash -c "cd ~/link-to-link && ./run_linux.sh"
+Icon=computer
+Terminal=false
+Categories=Utility;

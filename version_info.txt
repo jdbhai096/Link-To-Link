@@ -1,0 +1,17 @@
+# UTF-8
+# Link To Link EXE version resource (PyInstaller --version-file)
+VSVersionInfo(
+  ffi=FixedFileInfo(filevers=(1, 0, 0, 0), prodvers=(1, 0, 0, 0)),
+  kids=[
+    StringFileInfo([StringTable('040904B0', [
+      StringStruct('CompanyName', "JD's AI Studio"),
+      StringStruct('FileDescription', 'Link To Link - visible AI control for your own PC'),
+      StringStruct('FileVersion', '1.3.0.0'),
+      StringStruct('InternalName', 'Link2Link'),
+      StringStruct('LegalCopyright', 'Copyright (c) 2026 JD (JD\'s AI Studio)'),
+      StringStruct('OriginalFilename', 'Link2Link.exe'),
+      StringStruct('ProductName', 'Link To Link'),
+      StringStruct('ProductVersion', '1.3.0.0')])]),
+    VarFileInfo([VarStruct('Translation', [1033, 1200])])
+  ]
+)
