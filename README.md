@@ -12,6 +12,8 @@ A free, open-source alternative to Skydive-style live device control — your de
 
 
 
+![Demo](docs/demo.gif)
+
 ## Screenshots
 
 | Home | Permissions |
