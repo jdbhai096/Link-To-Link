@@ -10,7 +10,38 @@ Works with AI agents that can call HTTP/MCP tools, for example: **Muse, Claude C
 
 A free, open-source alternative to Skydive-style live device control — your device, your token, your approvals, no cloud middleman.
 
-Setup, requirements and security: see [SETUP.md](SETUP.md). License: MIT.
+
+## Quick Setup — copy, paste, run
+
+### Windows
+```bat
+git clone https://github.com/jdbhai096/Link-To-Link.git
+cd Link-To-Link
+run_windows.bat
+```
+No git? Download ZIP from the green Code button, extract, double-click `run_windows.bat`. Needs Python 3.10+ from python.org.
+
+### Linux / Kali
+```bash
+git clone https://github.com/jdbhai096/Link-To-Link.git
+cd Link-To-Link
+chmod +x run_linux.sh
+./run_linux.sh
+```
+Wayland GNOME packages if the app asks:
+```bash
+sudo apt install python3-gi python3-gi-cairo gir1.2-gstreamer-1.0 gir1.2-gst-plugins-base-1.0 gstreamer1.0-pipewire gstreamer1.0-plugins-base gstreamer1.0-plugins-good xdg-desktop-portal xdg-desktop-portal-gnome
+```
+
+### Then connect your AI agent
+1. In the app turn ON only needed permissions, keep Approvals ON, press Start Link.
+2. Copy the token shown.
+3. Give your agent: `http://<your-tailscale-ip>:8766` + header `X-Bridge-Token: <token>`
+4. Agent calls `/tools` to discover, `POST /tools/call` to execute, `/stream` for live screen.
+
+Full details: [SETUP.md](SETUP.md)
+
+License: MIT.
 
 
 v1.3 change 6 (2026-12-25): Skydive overlay panel REMOVED completely at JD order - the change 4/5 robot/Sigma top panel, its eye/head tracking, drag handling and bundled sigma.png are gone; back to change 3 behavior exactly (visible control = rainbow border while live + tap ripple where the AI clicks, nothing else on screen). CPU optimization (change 3), built-in screen.parse (change 2) and stale-frame fix (change 1) unchanged.
