@@ -1,6 +1,6 @@
 # Link To Link v1.3
 
-![Link To Link icon](docs/icon.png)
+![Link To Link app](docs/app-screenshot.png)
 
 **Give any AI chatbot/agent the power to access your own computer and execute commands on it — visibly, with your permission.**
 
